@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LayoutDashboard, FolderKanban, Kanban, Menu, Plus } from "lucide-react";
@@ -96,12 +96,13 @@ export default function AppShell({ children }) {
 
   return (
     <div className="min-h-screen bg-zinc-50 text-zinc-950">
-      {/* Fixed 240px Desktop Sidebar */}
+    
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 border-r border-zinc-200 md:block">
-        <SidebarContent onNavigate={() => {}} />
+        <Suspense fallback={null}>
+          <SidebarContent onNavigate={() => {}} />
+        </Suspense>
       </aside>
-
-      {/* Mobile Top Bar + Sheet Drawer */}
+      
       <div className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-zinc-200 bg-white px-4 md:hidden">
         <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
           <SheetTrigger asChild>
@@ -111,7 +112,9 @@ export default function AppShell({ children }) {
           </SheetTrigger>
           <SheetContent side="left" className="w-64 p-0">
             <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
-            <SidebarContent onNavigate={() => setMobileOpen(false)} />
+            <Suspense fallback={null}>
+              <SidebarContent onNavigate={() => setMobileOpen(false)} />
+            </Suspense>
           </SheetContent>
         </Sheet>
         <span className="text-sm font-semibold text-zinc-950">TaskBoard</span>
